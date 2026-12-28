@@ -11,6 +11,9 @@ before(() => construir(`${SITIO}/`));
 
 const paginas = ['index.html', ...Object.keys(LENGUAS).map((l) => `${l}/index.html`)];
 
+test('los enlaces completos van por https, aunque GitHub dé la dirección con http', () => {
+  assert.equal(construir('http://ejemplo.test/n00n'), SITIO);
+});
 test('no queda ningún hueco sin rellenar', () => {
   for (const p of paginas) assert.doesNotMatch(leer(p), /undefined|\[object|\{hora\}|\$\{/, p);
 });

@@ -10,7 +10,8 @@ import { noEsta, pagina } from './src/pagina.mjs';
 import { LENGUAS } from './src/textos/index.mjs';
 
 export function construir(sitio = process.env.SITIO || 'https://n00n.dvlpr.tech') {
-  sitio = sitio.replace(/\/+$/, '');
+  // GitHub la da con http aunque se vea por https, y con http la 404 se queda sin estilo.
+  sitio = sitio.replace(/\/+$/, '').replace(/^http:(?!\/\/localhost)/, 'https:');
   const dist = new URL('./dist/', import.meta.url);
   rmSync(dist, { recursive: true, force: true });
   cpSync(new URL('./public/', import.meta.url), dist, { recursive: true });
