@@ -1,7 +1,7 @@
 import { LENGUAS, REGION } from './textos/index.mjs';
 
 export const POLITICA = 'https://dvlpr.tech/n00n/privacy/';
-const CORREO = 'r@dvlpr.tech';
+const CORREO = 'apps@dvlpr.tech';
 
 const esc = (t) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
