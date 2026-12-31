@@ -28,7 +28,7 @@ test('lo que enlaza cada página existe', () => {
   }
 });
 test('no carga nada de fuera: lo dice la propia página', () => {
-  for (const f of ['estilo.css', 'pagina.js', 'reloj.js', 'reparto.js', 'disenos.js', 'entrada.js']) {
+  for (const f of ['estilo.css', 'pagina.js', 'reloj.js', 'reparto.js', 'horas.js', 'disenos.js', 'entrada.js']) {
     assert.doesNotMatch(leer(f).replaceAll('http://www.w3.org/2000/svg', ''), /https?:\/\//, f);
   }
 });

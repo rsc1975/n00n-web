@@ -1,3 +1,4 @@
+import { escribir } from '../public/horas.js';
 import { LENGUAS, REGION } from './textos/index.mjs';
 
 export const POLITICA = 'https://dvlpr.tech/n00n/privacy/';
@@ -27,10 +28,10 @@ function cielo(avance) {
 /** `raiz` es cómo se llega desde esta página a la raíz de la web; `sitio`, la dirección completa. */
 export function pagina(lengua, { sitio, raiz, entrada = false }) {
   const t = LENGUAS[lengua];
-  const reloj = new Intl.DateTimeFormat(REGION[lengua], { hour: 'numeric', minute: '2-digit' });
+  const escrita = escribir(lengua, REGION[lengua]);
   /** Una hora: `pagina.js` la pasa a 12 o a 24 según el aparato. */
   const hora = (h, m = 0) =>
-    `<time datetime="${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}">${reloj.format(new Date(2026, 0, 1, h, m))}</time>`;
+    `<time datetime="${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}">${escrita.hora(h, m)}</time>`;
   const segundos = (n) => (lengua === 'ja' ? `${n}秒` : `${n} s`);
   const con = (texto, valor) => esc(texto).replace('{hora}', valor);
   const politica = `${POLITICA}#${lengua}`;

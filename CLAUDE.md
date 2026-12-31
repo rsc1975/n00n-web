@@ -11,8 +11,9 @@ La web de n00n. Sin dependencias ni compilador: Node monta el HTML y lo demás s
 - **Solo se cuenta lo que lleva la última versión publicada** de la app, no lo que está en desarrollo.
 - La página no carga nada de fuera, ni cookies ni analítica: lo dice ella misma, y la política de seguridad de su
   cabecera lo impide.
-- `public/reparto.js` y `public/disenos.js` salen de la app (`WidgetLayout.java` y `designs.ts`), y los colores del amanecer,
-  en `src/pagina.mjs`, también (`Sky.java`). Si allí cambian, aquí también.
+- **El dibujo del widget sale de la app**, y si allí cambia, aquí también: `public/reparto.js`, de `WidgetLayout.java`;
+  `public/reloj.js`, de `WidgetRenderer.java`, `TimeText.java` y `Dial.java`; `public/horas.js`, de `Language.java`;
+  `public/disenos.js`, de `designs.ts`; y los colores del amanecer, en `src/pagina.mjs`, de `Sky.java`.
 - **Nada de medicinas en los ejemplos**, igual que en la app y en su ficha: Google la contaría como app médica. Lo mira una
   prueba, y solo se libra el aviso del pie.
 - La lima, `#c3ee4a`, solo rellena, con `#1b2400` encima. Sobre claro no se lee.

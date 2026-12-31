@@ -3,7 +3,8 @@
  * `TimeText.java` y `Dial.java`. Va en SVG, y se vuelve a dibujar cuando cambia la hora o el tamaño.
  */
 import { DISENOS } from './disenos.js';
-import { LINEA, ENTRE, cifras, esfera, margen, repartir } from './reparto.js';
+import { escribir } from './horas.js';
+import { CAMPANA as ANCHO_CAMPANA, CON_CAMPANA, ENTRE, cifras, elegir, elegirCifras, esCasilla, esfera, margen } from './reparto.js';
 
 const CHICO = 0.45; // los segundos y el «a. m.», respecto a la hora
 const DATOS = '500 100px Roboto';
@@ -21,11 +22,17 @@ const LETRAS = {
 };
 const CAMPANA =
   'M12 3a6 6 0 0 0-6 6v4.2L4.3 16.4A.9.9 0 0 0 5.1 17.8H18.9A.9.9 0 0 0 19.7 16.4L18 13.2V9A6 6 0 0 0 12 3zM9.6 19.2a2.5 2.5 0 0 0 4.8 0z';
+/** En el sitio de la campana, cuando la hora no cabe con su «a. m.». Es un dibujo, y vale en todos los idiomas. */
+const MARCO = 'M4.5,0h16a4.5,4.5 0 0,1 4.5,4.5v9a4.5,4.5 0 0,1 -4.5,4.5h-16a4.5,4.5 0 0,1 -4.5,-4.5v-9a4.5,4.5 0 0,1 4.5,-4.5z';
+const LETRA_M = 'M12.5,14.5V3.5h2.9l1.9,5.4l1.9,-5.4h2.9v11h-2.5V8l-1.5,4.2h-1.6L15,8v6.5z';
+const AM = `${MARCO}M2.2,14.5L5.6,3.5h2.8l3.4,11H9.1l-0.6,-2.2H5.5l-0.6,2.2zM6.1,10.1h1.8L7,6.6z${LETRA_M}`;
+const PM = `${MARCO}M3,3.5h4.5a3.6,3.6 0 0,1 0,7.2H5.6v3.8H3zM5.6,5.8v2.6h1.7a1.3,1.3 0 0,0 0,-2.6z${LETRA_M}`;
 const ARENA = 'M6 2v6l4 4-4 4v6h12v-6l-4-4 4-4V2zm10 14.5V20H8v-3.5l4-4zm-4-5-4-4V4h8v3.5z';
 
 const lengua = document.documentElement.lang;
-/** A 12 o a 24 horas lo dice el aparato de quien mira, igual que en la app. */
-const doce = new Intl.DateTimeFormat(undefined, { hour: 'numeric' }).resolvedOptions().hour12;
+const escrita = escribir(lengua);
+const { doce, mitad, mitadDelante } = escrita;
+export const { hora } = escrita;
 const formato = (opciones) => {
   const f = new Intl.DateTimeFormat(lengua, opciones);
   return (fecha) => f.format(fecha);
@@ -36,20 +43,7 @@ const FECHAS = {
 };
 FECHAS.larga = [formato({ weekday: 'long', day: 'numeric', month: 'long' }), ...FECHAS.corta];
 
-const meridiano = new Intl.DateTimeFormat(lengua, { hour: 'numeric', hour12: true });
-/** En japonés va delante, y las doce son las cero: «午後0:30». */
-const mitadDelante = meridiano.formatToParts(0)[0].type === 'dayPeriod';
-const a12 = (horas) => horas % 12 || (mitadDelante ? 0 : 12);
-const mitad = (fecha) => meridiano.formatToParts(fecha).find((p) => p.type === 'dayPeriod')?.value ?? '';
 const dos = (n) => String(n).padStart(2, '0');
-
-/** «8:00», o «8:00 AM» si el aparato va a 12 horas. */
-export function hora(horas, minutos) {
-  if (!doce) return `${horas}:${dos(minutos)}`;
-  const fecha = new Date(2026, 0, 1, horas, minutos);
-  const numeros = `${a12(horas)}:${dos(minutos)}`;
-  return mitadDelante ? `${mitad(fecha)}${numeros}` : `${numeros}\u202f${mitad(fecha)}`;
-}
 export const cuentaAtras = (ms) => {
   const s = Math.max(0, Math.ceil(ms / 1000));
   const h = Math.floor(s / 3600);
@@ -74,7 +68,7 @@ function medir(nombre, segundos, sufijo) {
   const cifra = Math.max(...Array.from('0123456789', mide));
   let largo = cifra * 4 + mide(':');
   if (segundos) largo += (cifra * 2 + mide(':')) * CHICO;
-  if (sufijo) largo += Math.max(...[9, 21].map((h) => mide(`\u200a${mitad(new Date(2026, 0, 1, h))}`))) * CHICO;
+  if (sufijo) largo += Math.max(...[9, 21].map((h) => mide(`\u200a${mitad(h)}`))) * CHICO;
   const caja = lienzo.measureText('0123456789');
   const sube = caja.actualBoundingBoxAscent / 200;
   const m = {
@@ -159,6 +153,27 @@ function agujas(estilo, d, ahora, look, aviso) {
   return `<g fill="none" stroke-linecap="round">${dentro}</g>`;
 }
 
+/**
+ * Cómo se cuenta la alarma, de lo que más dice a lo que menos. En una casilla, solo una campana: quien pone ese widget
+ * quiere leer el reloj y saber que sonará. La cuenta atrás sí va, que dura poco.
+ */
+function alarmas(aviso, casilla) {
+  const campana = { que: 'campana', ancho: ANCHO_CAMPANA };
+  if (aviso.fase === 'falta') {
+    const cuenta = { que: 'alarma', texto: cuentaAtras(aviso.quedan), ancho: anchoDatos('00:00') + CON_CAMPANA };
+    return casilla ? [cuenta, campana] : [cuenta];
+  }
+  // Aquí siempre es la próxima: suena antes de 24 horas, y la campana puede salir.
+  if (casilla) return [campana];
+  const entera = hora(aviso.hora, 0);
+  const formas = [{ que: 'alarma', texto: entera, ancho: anchoDatos(entera) + CON_CAMPANA }];
+  if (doce) {
+    const corta = escrita.corta(aviso.hora, 0);
+    formas.push({ que: 'alarma', texto: corta, ancho: anchoDatos(corta) + CON_CAMPANA, dibujo: aviso.hora < 12 ? AM : PM });
+  }
+  return formas;
+}
+
 const oscuro = matchMedia('(prefers-color-scheme: dark)');
 const vivos = new Set();
 
@@ -196,7 +211,12 @@ export class Reloj {
     const falta = aviso?.fase === 'falta';
     const lado = Math.min(ancho, alto);
     const circulo = estilo.redonda && Math.max(ancho, alto) < lado * 1.25;
-    const sola = circulo && estilo.agujas && !(aviso?.arena && lado >= 90);
+    // En redondo, una esfera va sola. Con el temporizador en marcha cede lo justo para la cuenta, salvo en pequeño.
+    const soloEsfera = circulo && estilo.agujas;
+    const sola = soloEsfera && !(aviso?.arena && lado >= 90);
+    const casilla = esCasilla(ancho, alto);
+    // En una casilla, sin segundos: con ellos la hora no se parte en dos líneas y se queda diminuta.
+    const segundos = estilo.segundos && !casilla;
 
     let mx = margen(ancho, alto) + (falta ? 2 : 0);
     let my = mx;
@@ -206,34 +226,36 @@ export class Reloj {
     }
     const w = Math.max(1, ancho - mx * 2);
     const h = Math.max(1, alto - my * 2);
-    const sufijo = doce && w >= 110;
-    const m = estilo.agujas ? null : medir(estilo.letra, estilo.segundos, sufijo);
-    const principal = estilo.agujas ? esfera : cifras(m, estilo.lineas, estilo.segundos);
 
-    const alarma = aviso && {
-      que: 'alarma',
-      texto: falta ? cuentaAtras(aviso.quedan) : hora(aviso.hora, 0),
-      ancho: anchoDatos(falta ? '00:00' : hora(aviso.hora, 0)) + 1.45,
+    const que = {
+      casilla,
+      urge: falta,
+      fechas: casilla || soloEsfera ? [] : FECHAS[estilo.fecha].map((f) => ({ que: 'fecha', texto: f(ahora), ancho: anchoDatos(f(ahora)) * 1.12 })),
+      alarmas: !aviso || sola ? [] : alarmas(aviso, casilla),
     };
-    let mejor = null;
-    // De la fecha más larga a la más corta, hasta que quepa junto a todo lo demás.
-    const fechas = FECHAS[estilo.fecha].length ? FECHAS[estilo.fecha] : [null];
-    for (const f of fechas) {
-      const datos = [];
-      if (f && !circulo) datos.push({ que: 'fecha', texto: f(ahora), ancho: anchoDatos(f(ahora)) * 1.12 });
-      if (alarma && !sola) datos[falta ? 'unshift' : 'push'](alarma);
-      const prueba = repartir(w, h, principal, datos);
-      if (!mejor || prueba.datos.length > mejor.datos.length ||
-        (prueba.datos.length === mejor.datos.length && prueba.hora.cifra > mejor.hora.cifra * 1.3)) mejor = prueba;
+    let sufijo = doce && w >= 110;
+    let m = null;
+    let mejor;
+    if (estilo.agujas) {
+      mejor = elegir(w, h, esfera, que);
+    } else {
+      m = medir(estilo.letra, segundos, sufijo);
+      const sin = medir(estilo.letra, segundos, false);
+      const [largas, cortas] = [m, sin].map((medidas) => cifras(medidas, estilo.lineas, segundos));
+      mejor = sufijo ? elegirCifras(w, h, largas, cortas, que) : elegir(w, h, cortas, que);
+      if (sufijo && !mejor.mitad) {
+        m = sin;
+        sufijo = false;
+      }
     }
 
-    const { hora: puesta, datos, letra, hueco, alLado } = mejor;
+    const { hora: puesta, datos, letra, linea, hueco, pie, alLado } = mejor;
     const altoHora = estilo.agujas ? puesta.talla : puesta.cifra * (puesta.lineas === 2 ? 2 + ENTRE : 1);
     const anchoHora = estilo.agujas ? puesta.talla : puesta.talla * (puesta.lineas === 2 ? m.dosLineas : m.unaLinea);
-    const altoDatos = datos.length * letra * LINEA;
+    const altoDatos = datos.length * linea;
     const anchoLado = alLado ? Math.max(...datos.map((d) => d.ancho)) * letra : 0;
     const x0 = alLado ? (ancho - anchoHora - hueco - anchoLado) / 2 : (ancho - anchoHora) / 2;
-    const y0 = alLado ? (alto - altoHora) / 2 : (alto - altoHora - (datos.length ? hueco + altoDatos : 0)) / 2;
+    const y0 = alLado ? (alto - altoHora) / 2 : (alto - altoHora - hueco - altoDatos - pie) / 2;
     const cx = x0 + anchoHora / 2;
 
     let dentro = '';
@@ -243,7 +265,7 @@ export class Reloj {
       const { peso, familia, ancho: estira, separa = 0 } = LETRAS[estilo.letra];
       const { talla } = puesta;
       const modo = `text-anchor="middle" style='font-family:${familia};font-weight:${peso}${estira ? ';font-stretch:75%' : ''}${separa ? `;letter-spacing:${separa}em` : ''}'`;
-      const horas = doce ? String(a12(ahora.getHours())) : dos(ahora.getHours());
+      const horas = escrita.cifras(ahora.getHours());
       const minutos = dos(ahora.getMinutes());
       // Con letras separadas, la última deja un hueco detrás que descentra.
       const centro = cx + (separa * talla) / 2;
@@ -253,22 +275,24 @@ export class Reloj {
         dentro += texto(centro, base + puesta.cifra * (1 + ENTRE), talla, look.detalle, minutos, modo);
       } else {
         const chico = (t) => (t ? `<tspan font-size="${r(talla * CHICO)}">${escapar(t)}</tspan>` : '');
-        const delante = sufijo && mitadDelante ? `${mitad(ahora)}\u200a` : '';
-        const resto = (estilo.segundos ? `:${dos(ahora.getSeconds())}` : '') + (sufijo && !mitadDelante ? `\u200a${mitad(ahora)}` : '');
+        const delante = sufijo && mitadDelante ? `${mitad(ahora.getHours())}\u200a` : '';
+        const resto = (segundos ? `:${dos(ahora.getSeconds())}` : '') + (sufijo && !mitadDelante ? `\u200a${mitad(ahora.getHours())}` : '');
         dentro += texto(centro, base, talla, look.texto, `${chico(delante)}${horas}:${minutos}${chico(resto)}`, modo);
       }
     }
     datos.forEach((d, i) => {
-      const y = (alLado ? (alto - altoDatos) / 2 : y0 + altoHora + hueco) + (i * LINEA + 1.05) * letra;
+      const y = (alLado ? (alto - altoDatos) / 2 : y0 + altoHora + hueco) + (i + 0.5) * linea + 0.35 * letra;
       const x = x0 + anchoHora + hueco;
       if (d.que === 'fecha') {
         dentro += texto(alLado ? x : cx, y, letra, look.texto, escapar(d.texto), `class="datos" opacity=".78" text-anchor="${alLado ? 'start' : 'middle'}"`);
         return;
       }
-      const mide = anchoDatos(d.texto) * letra;
-      const xi = alLado ? x : cx - (mide + letra * 1.4) / 2;
-      dentro += `<path d="${aviso.arena ? ARENA : CAMPANA}" fill="${look.detalle}" transform="translate(${r(xi)} ${r(y - letra * 0.93)}) scale(${r((letra * 1.1) / 24)})"/>`;
-      dentro += texto(xi + letra * 1.4, y, letra, look.texto, escapar(d.texto), 'class="datos"');
+      const mide = d.texto ? anchoDatos(d.texto) + 1.4 : ANCHO_CAMPANA;
+      const xi = alLado ? x : cx - (mide * letra) / 2;
+      dentro += d.dibujo
+        ? `<path d="${d.dibujo}" fill-rule="evenodd" fill="${look.detalle}" transform="translate(${r(xi)} ${r(y - letra * 0.83)}) scale(${r(letra * 0.05)})"/>`
+        : `<path d="${aviso.arena ? ARENA : CAMPANA}" fill="${look.detalle}" transform="translate(${r(xi)} ${r(y - letra * 0.93)}) scale(${r((letra * ANCHO_CAMPANA) / 24)})"/>`;
+      if (d.texto) dentro += texto(xi + letra * 1.4, y, letra, look.texto, escapar(d.texto), 'class="datos"');
     });
 
     const { style } = this.nodo;

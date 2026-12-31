@@ -28,7 +28,8 @@ npm test
 | `src/textos/` | Los textos, un fichero por idioma. Un texto nuevo va en todos |
 | `src/pagina.mjs` | La página |
 | `public/estilo.css` | El estilo |
-| `public/reparto.js` | Qué cabe en un widget y a qué tamaño. Es `WidgetLayout.java` de la app |
+| `public/reparto.js` | Qué cabe en un widget y a qué tamaño. Es `WidgetLayout.java` de la app, y `choose` de `WidgetRenderer.java` |
+| `public/horas.js` | Cómo se escribe la hora en cada sitio. Es `Language.java` de la app |
 | `public/disenos.js` | Los doce diseños y sus colores. Salen de `designs.ts` de la app |
 | `public/reloj.js` | Dibuja el widget |
 | `public/pagina.js` | Lo que se mueve en la página: el que se estira, las cuentas atrás y los interruptores |

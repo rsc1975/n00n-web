@@ -7,7 +7,7 @@ const MINUTO = 60_000;
 
 for (const nodo of $$('time')) {
   const [h, m] = nodo.dateTime.split(':').map(Number);
-  nodo.textContent = m ? hora(h, 0).replace(':00', `:${m}`) : hora(h, 0);
+  nodo.textContent = hora(h, m);
 }
 
 // ─── Los relojes sueltos ─────────────────────────────────────────────────────
