@@ -40,30 +40,13 @@ npm test
 Lo que llega a `main` se publica solo en GitHub Pages, si pasa las pruebas
 ([`publicar.yml`](.github/workflows/publicar.yml)).
 
-### Pasarla a n00n.dvlpr.tech
+### La dirección
 
-Mientras no tenga dominio propio sale en https://dvlpr.tech/n00n-web/. Para cambiarla, en este orden, que al revés
-deja de verse:
+Está en **https://n00n.dvlpr.tech** desde el 31 de diciembre de 2026. La de antes, https://dvlpr.tech/n00n-web/, lleva a
+esta. El dominio está puesto en GitHub Pages, y de ahí lo saca `publicar.yml` para los enlaces completos.
 
-1. En el DNS de `dvlpr.tech`, un registro `CNAME` con nombre `n00n` y destino `rsc1975.github.io`. En Cloudflare,
-   **solo DNS**, con la nube en gris: si no, GitHub no puede sacar el certificado.
-2. Decírselo a GitHub:
-
-   ```bash
-   gh api -X PUT repos/rsc1975/n00n-web/pages -f cname=n00n.dvlpr.tech
-   ```
-
-3. Volver a publicar, para que los enlaces completos lleven la dirección nueva:
-
-   ```bash
-   gh workflow run publicar.yml -R rsc1975/n00n-web
-   ```
-
-4. Cuando esté el certificado, que puede tardar un rato, obligar a entrar por HTTPS:
-
-   ```bash
-   gh api -X PUT repos/rsc1975/n00n-web/pages -F https_enforced=true
-   ```
+En el DNS de `dvlpr.tech` es un registro `CNAME` con nombre `n00n` y destino `rsc1975.github.io`. En Cloudflare, **solo
+DNS**, con la nube en gris: si no, GitHub no puede sacar ni renovar el certificado.
 
 ## Cuando esté en Google Play
 
