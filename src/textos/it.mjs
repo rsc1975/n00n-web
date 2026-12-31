@@ -51,14 +51,18 @@ export default {
     texto: 'Prima si vede soltanto, e hai il tempo di fermarla. Se non lo fai, vibra. E solo alla fine suona. Tra una fase e l’altra passano 10, 20 o 30 secondi, a tua scelta.',
     ve: 'Si vede', vibra: 'Vibra', suena: 'Suona',
   },
+  amanecer: {
+    titulo: 'L’alba, un minuto prima',
+    texto: 'Nel minuto prima della sveglia, lo schermo passa a poco a poco dal buio alla luce. Si attiva sveglia per sveglia e, se stai usando il telefono, non parte.',
+  },
   ademas: {
     titulo: 'E nella stessa app',
     temporizador: { titulo: 'Timer', texto: 'Un tocco su 5 minuti e sta già contando. Il tempo che manca si vede anche nel widget.' },
-    recordatorios: { titulo: 'Promemoria', texto: 'Per una medicina, per annaffiare le piante o per ciò che si ripete: ogni tot ore o agli orari che vuoi.' },
+    recordatorios: { titulo: 'Promemoria', texto: 'Per portare fuori il cane, per annaffiare le piante o per ciò che si ripete: ogni tot ore o agli orari che vuoi.' },
     lista: { titulo: 'Widget delle sveglie', texto: 'Attivale, disattivale o saltane una senza aprire l’app.' },
     salva: { titulo: 'Salvaschermo', texto: 'L’orologio a schermo intero mentre il telefono è in carica, con la luminosità al minimo se ci dormi accanto.' },
   },
-  ejemplos: { recordatorio: 'Vitamina D', cada: 'Ogni 8 ore', hecho: 'Fatto', trabajo: 'Dal lunedì al venerdì', finde: 'Nel fine settimana', saltar: 'Salta' },
+  ejemplos: { recordatorio: 'Portare fuori il cane', cada: 'Ogni 8 ore', hecho: 'Fatto', trabajo: 'Dal lunedì al venerdì', finde: 'Nel fine settimana', saltar: 'Salta' },
   privacidad: {
     titulo: 'Non si connette a Internet',
     texto: 'n00n non chiede un account, non ha pubblicità né strumenti di analisi e non raccoglie i tuoi dati. Nemmeno questo sito.',

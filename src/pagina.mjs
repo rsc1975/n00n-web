@@ -13,6 +13,17 @@ const CAMPANA =
 const PORTADA = ['lumbre', 'numeros', 'rayo', 'puntos', 'papel', 'esfera', 'martes', 'consola', 'carta'];
 const TAMANOS = [[1, 1], [2, 1], [2, 2], [4, 2]];
 
+/** El cielo del amanecer, con los colores de `Sky.java` de la app. `avance` va de 0, de noche, a 1, de día. */
+const CIELO = [[5, 2, 3], [67, 16, 8], [178, 58, 18], [255, 157, 66], [255, 244, 226]];
+function cielo(avance) {
+  const franjas = Array.from({ length: 6 }, (_, i) => {
+    const t = avance ** (1.7 - 0.9 * (i / 5)) * (CIELO.length - 1);
+    const de = Math.min(Math.floor(t), CIELO.length - 2);
+    return `rgb(${CIELO[de].map((c, j) => Math.round(c + (CIELO[de + 1][j] - c) * (t - de))).join(' ')})`;
+  });
+  return `linear-gradient(${franjas.join(', ')})`;
+}
+
 /** `raiz` es cómo se llega desde esta página a la raíz de la web; `sitio`, la dirección completa. */
 export function pagina(lengua, { sitio, raiz, entrada = false }) {
   const t = LENGUAS[lengua];
@@ -20,6 +31,7 @@ export function pagina(lengua, { sitio, raiz, entrada = false }) {
   /** Una hora: `pagina.js` la pasa a 12 o a 24 según el aparato. */
   const hora = (h, m = 0) =>
     `<time datetime="${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}">${reloj.format(new Date(2026, 0, 1, h, m))}</time>`;
+  const segundos = (n) => (lengua === 'ja' ? `${n}秒` : `${n} s`);
   const con = (texto, valor) => esc(texto).replace('{hora}', valor);
   const politica = `${POLITICA}#${lengua}`;
   const interruptor = (nombre, si) =>
@@ -69,7 +81,7 @@ ${Object.entries(LENGUAS).map(([l, { nombre }]) => `<li><a href="${raiz}${l}/" l
 <div class="ancho">
 <div class="casillas">
 <div class="lema">
-<h1>${esc(t.lema).split(/(?<=\.) /).map((f) => `<span>${f}</span>`).join(' ')}</h1>
+<h1>${esc(t.lema).split(/(?<=\.) |(?<=。)/).map((f) => `<span>${f}</span>`).join(' ')}</h1>
 <p>${esc(t.entrada)}</p>
 <p><strong class="pronto">${esc(t.pronto)}</strong></p>
 <p class="menor">${esc(t.requisitos)}</p>
@@ -135,10 +147,20 @@ ${'<i></i>'.repeat(25)}
 <p>${esc(t.escalones.texto)}</p>
 </div>
 <ol>
-<li><b>${esc(t.escalones.ve)}</b><span>0 s</span></li>
-<li><b>${esc(t.escalones.vibra)}</b><span>10 s</span></li>
-<li><b>${esc(t.escalones.suena)}</b><span>20 s</span></li>
+<li><b>${esc(t.escalones.ve)}</b><span>${segundos(0)}</span></li>
+<li><b>${esc(t.escalones.vibra)}</b><span>${segundos(10)}</span></li>
+<li><b>${esc(t.escalones.suena)}</b><span>${segundos(20)}</span></li>
 </ol>
+</div>
+<div class="amanecer">
+<div>
+<h3>${esc(t.amanecer.titulo)}</h3>
+<p>${esc(t.amanecer.texto)}</p>
+</div>
+<div class="cielos" aria-hidden="true">
+${[0, 0.25, 0.5, 0.75, 1].map((avance) => `<i style="background:${cielo(avance)}"></i>`).join('')}
+<span>${hora(7, 59)}</span><span>${hora(8)}</span>
+</div>
 </div>
 </section>
 

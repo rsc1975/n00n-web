@@ -4,7 +4,7 @@
 
 La web de n00n, un widget de reloj para Android con alarmas que se ven. La app está en otro repo.
 
-Está en español, inglés, portugués, alemán, francés e italiano. Los relojes no son capturas: van en hora, en el
+Está en español, inglés, portugués, alemán, francés, italiano y japonés. Los relojes no son capturas: van en hora, en el
 idioma de la página, y se recolocan al estirarlos con la misma cuenta que en el móvil.
 
 ## Verla mientras se cambia
@@ -25,7 +25,7 @@ npm test
 
 | | Qué hay |
 |---|---|
-| `src/textos/` | Los textos, un fichero por idioma. Un texto nuevo va en los seis |
+| `src/textos/` | Los textos, un fichero por idioma. Un texto nuevo va en todos |
 | `src/pagina.mjs` | La página |
 | `public/estilo.css` | El estilo |
 | `public/reparto.js` | Qué cabe en un widget y a qué tamaño. Es `WidgetLayout.java` de la app |
@@ -50,9 +50,10 @@ DNS**, con la nube en gris: si no, GitHub no puede sacar ni renovar el certifica
 
 ## Cuando esté en Google Play
 
-Cambiar «Próximamente en Google Play» (`pronto`, en los seis idiomas) por el enlace a la ficha, en los dos sitios de
+Cambiar «Próximamente en Google Play» (`pronto`, en todos los idiomas) por el enlace a la ficha, en los dos sitios de
 `src/pagina.mjs` donde sale.
 
 ## La letra
 
-Roboto, recortada a lo que usa la web, con [licencia OFL](public/fuentes/OFL.txt).
+Roboto, recortada a lo que usa la web, con [licencia OFL](public/fuentes/OFL.txt). No lleva japonés, que pesaría varios
+megas: lo pone la letra del aparato, y las cifras siguen siendo las de Roboto.

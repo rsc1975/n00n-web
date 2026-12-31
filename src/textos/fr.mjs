@@ -51,14 +51,18 @@ export default {
     texto: 'D’abord, elle se voit seulement, ce qui vous laisse le temps de l’arrêter. Sinon, elle vibre. Et ce n’est qu’à la fin qu’elle sonne. Entre deux étapes, 10, 20 ou 30 secondes, à vous de choisir.',
     ve: 'S’illumine', vibra: 'Vibre', suena: 'Sonne',
   },
+  amanecer: {
+    titulo: 'Le soleil se lève une minute avant',
+    texto: 'Pendant la minute qui précède l’alarme, l’écran passe peu à peu du noir à la lumière. Cela s’active pour chaque alarme, et rien ne s’affiche si vous êtes en train d’utiliser votre téléphone.',
+  },
   ademas: {
     titulo: 'Et dans la même application',
     temporizador: { titulo: 'Minuteur', texto: 'Touchez 5 minutes et il démarre. Le temps restant s’affiche aussi sur le widget.' },
-    recordatorios: { titulo: 'Rappels', texto: 'Pour un médicament, pour arroser les plantes ou pour tout ce qui revient : à intervalles réguliers ou aux heures de votre choix.' },
+    recordatorios: { titulo: 'Rappels', texto: 'Pour promener le chien, pour arroser les plantes ou pour tout ce qui revient : à intervalles réguliers ou aux heures de votre choix.' },
     lista: { titulo: 'Widget des alarmes', texto: 'Activez-les, désactivez-les ou ignorez-en une sans ouvrir l’application.' },
     salva: { titulo: 'Économiseur d’écran', texto: 'L’horloge en plein écran pendant la charge, avec la luminosité au minimum si vous dormez à côté.' },
   },
-  ejemplos: { recordatorio: 'Vitamine D', cada: 'Toutes les 8 heures', hecho: 'C’est fait', trabajo: 'Du lundi au vendredi', finde: 'Le week-end', saltar: 'Ignorer' },
+  ejemplos: { recordatorio: 'Promener le chien', cada: 'Toutes les 8 heures', hecho: 'C’est fait', trabajo: 'Du lundi au vendredi', finde: 'Le week-end', saltar: 'Ignorer' },
   privacidad: {
     titulo: 'Aucune connexion à Internet',
     texto: 'n00n ne demande pas de compte, n’a ni publicité ni outil d’analyse et ne collecte pas vos données. Ce site non plus.',

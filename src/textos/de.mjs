@@ -51,14 +51,18 @@ export default {
     texto: 'Zuerst ist er nur zu sehen, und du hast Zeit, ihn zu stoppen. Sonst vibriert er. Erst zum Schluss klingelt er. Dazwischen liegen 10, 20 oder 30 Sekunden, ganz wie du willst.',
     ve: 'Leuchtet', vibra: 'Vibriert', suena: 'Klingelt',
   },
+  amanecer: {
+    titulo: 'Sonnenaufgang, eine Minute vorher',
+    texto: 'In der Minute vor dem Wecker wird der Bildschirm langsam von dunkel zu hell. Du schaltest das für jeden Wecker einzeln ein. Wenn du das Handy gerade benutzt, startet der Sonnenaufgang nicht.',
+  },
   ademas: {
     titulo: 'Und in derselben App',
     temporizador: { titulo: 'Timer', texto: 'Einmal auf 5 Minuten tippen, schon läuft er. Die Restzeit steht auch im Widget.' },
-    recordatorios: { titulo: 'Erinnerungen', texto: 'Für ein Medikament, zum Blumengießen oder für alles, was sich wiederholt: alle paar Stunden oder zu festen Uhrzeiten.' },
+    recordatorios: { titulo: 'Erinnerungen', texto: 'Zum Gassigehen, zum Blumengießen oder für alles, was sich wiederholt: alle paar Stunden oder zu festen Uhrzeiten.' },
     lista: { titulo: 'Wecker-Widget', texto: 'Einschalten, ausschalten oder einmal überspringen, ohne die App zu öffnen.' },
     salva: { titulo: 'Bildschirmschoner', texto: 'Die Uhr im Vollbild, während das Handy lädt. Mit minimaler Helligkeit, wenn du daneben schläfst.' },
   },
-  ejemplos: { recordatorio: 'Vitamin D', cada: 'Alle 8 Stunden', hecho: 'Erledigt', trabajo: 'Montag bis Freitag', finde: 'Am Wochenende', saltar: 'Überspringen' },
+  ejemplos: { recordatorio: 'Gassi gehen', cada: 'Alle 8 Stunden', hecho: 'Erledigt', trabajo: 'Montag bis Freitag', finde: 'Am Wochenende', saltar: 'Überspringen' },
   privacidad: {
     titulo: 'Keine Verbindung zum Internet',
     texto: 'n00n braucht kein Konto, zeigt keine Werbung, nutzt keine Analysetools und sammelt keine Daten. Diese Website auch nicht.',

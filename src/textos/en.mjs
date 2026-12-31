@@ -51,14 +51,18 @@ export default {
     texto: 'At first you only see it, which gives you time to stop it. If you don’t, it vibrates. Only then does it make a sound. Each step takes 10, 20 or 30 seconds, whichever you choose.',
     ve: 'Lights up', vibra: 'Vibrates', suena: 'Rings',
   },
+  amanecer: {
+    titulo: 'Sunrise, one minute before',
+    texto: 'In the minute before the alarm, the screen slowly goes from dark to bright. You turn it on for each alarm, and it won’t start if you’re using your phone.',
+  },
   ademas: {
     titulo: 'All in the same app',
     temporizador: { titulo: 'Timer', texto: 'Tap 5 minutes and it’s already counting. The time left shows on the widget, too.' },
-    recordatorios: { titulo: 'Reminders', texto: 'For a medication, watering the plants or anything that repeats: every few hours, or at the times you set.' },
+    recordatorios: { titulo: 'Reminders', texto: 'For walking the dog, watering the plants or anything that repeats: every few hours, or at the times you set.' },
     lista: { titulo: 'Alarms widget', texto: 'Turn them on or off, or skip one, without opening the app.' },
     salva: { titulo: 'Screen saver', texto: 'The clock in full screen while your phone charges, at minimum brightness if you sleep next to it.' },
   },
-  ejemplos: { recordatorio: 'Vitamin D', cada: 'Every 8 hours', hecho: 'Done', trabajo: 'Monday to Friday', finde: 'Weekends', saltar: 'Skip' },
+  ejemplos: { recordatorio: 'Walk the dog', cada: 'Every 8 hours', hecho: 'Done', trabajo: 'Monday to Friday', finde: 'Weekends', saltar: 'Skip' },
   privacidad: {
     titulo: 'It doesn’t connect to the internet',
     texto: 'n00n has no accounts, no ads and no analytics, and it doesn’t collect your data. Neither does this website.',

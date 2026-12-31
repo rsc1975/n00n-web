@@ -37,6 +37,9 @@ const FECHAS = {
 FECHAS.larga = [formato({ weekday: 'long', day: 'numeric', month: 'long' }), ...FECHAS.corta];
 
 const meridiano = new Intl.DateTimeFormat(lengua, { hour: 'numeric', hour12: true });
+/** En japonés va delante, y las doce son las cero: «午後0:30». */
+const mitadDelante = meridiano.formatToParts(0)[0].type === 'dayPeriod';
+const a12 = (horas) => horas % 12 || (mitadDelante ? 0 : 12);
 const mitad = (fecha) => meridiano.formatToParts(fecha).find((p) => p.type === 'dayPeriod')?.value ?? '';
 const dos = (n) => String(n).padStart(2, '0');
 
@@ -44,7 +47,8 @@ const dos = (n) => String(n).padStart(2, '0');
 export function hora(horas, minutos) {
   if (!doce) return `${horas}:${dos(minutos)}`;
   const fecha = new Date(2026, 0, 1, horas, minutos);
-  return `${horas % 12 || 12}:${dos(minutos)}\u202f${mitad(fecha)}`;
+  const numeros = `${a12(horas)}:${dos(minutos)}`;
+  return mitadDelante ? `${mitad(fecha)}${numeros}` : `${numeros}\u202f${mitad(fecha)}`;
 }
 export const cuentaAtras = (ms) => {
   const s = Math.max(0, Math.ceil(ms / 1000));
@@ -239,7 +243,7 @@ export class Reloj {
       const { peso, familia, ancho: estira, separa = 0 } = LETRAS[estilo.letra];
       const { talla } = puesta;
       const modo = `text-anchor="middle" style='font-family:${familia};font-weight:${peso}${estira ? ';font-stretch:75%' : ''}${separa ? `;letter-spacing:${separa}em` : ''}'`;
-      const horas = doce ? String(ahora.getHours() % 12 || 12) : dos(ahora.getHours());
+      const horas = doce ? String(a12(ahora.getHours())) : dos(ahora.getHours());
       const minutos = dos(ahora.getMinutes());
       // Con letras separadas, la última deja un hueco detrás que descentra.
       const centro = cx + (separa * talla) / 2;
@@ -248,9 +252,10 @@ export class Reloj {
         dentro += texto(centro, base, talla, look.texto, horas, modo);
         dentro += texto(centro, base + puesta.cifra * (1 + ENTRE), talla, look.detalle, minutos, modo);
       } else {
-        const resto = (estilo.segundos ? `:${dos(ahora.getSeconds())}` : '') + (sufijo ? `\u200a${mitad(ahora)}` : '');
-        dentro += texto(centro, base, talla, look.texto,
-          `${horas}:${minutos}` + (resto ? `<tspan font-size="${r(talla * CHICO)}">${escapar(resto)}</tspan>` : ''), modo);
+        const chico = (t) => (t ? `<tspan font-size="${r(talla * CHICO)}">${escapar(t)}</tspan>` : '');
+        const delante = sufijo && mitadDelante ? `${mitad(ahora)}\u200a` : '';
+        const resto = (estilo.segundos ? `:${dos(ahora.getSeconds())}` : '') + (sufijo && !mitadDelante ? `\u200a${mitad(ahora)}` : '');
+        dentro += texto(centro, base, talla, look.texto, `${chico(delante)}${horas}:${minutos}${chico(resto)}`, modo);
       }
     }
     datos.forEach((d, i) => {

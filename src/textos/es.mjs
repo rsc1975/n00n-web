@@ -52,14 +52,18 @@ export default {
     texto: 'Primero solo se ve, y te da tiempo a pararla. Si no, vibra. Y solo al final suena. Entre uno y otro pasan 10, 20 o 30 segundos, los que elijas.',
     ve: 'Se ve', vibra: 'Vibra', suena: 'Suena',
   },
+  amanecer: {
+    titulo: 'Amanece un minuto antes',
+    texto: 'En el minuto anterior a la alarma, la pantalla pasa poco a poco de oscura a iluminada. Se activa en cada alarma por separado, y si estás usando el móvil no sale.',
+  },
   ademas: {
     titulo: 'Y en la misma app',
     temporizador: { titulo: 'Temporizador', texto: 'Un toque en 5 minutos y ya está contando. Lo que queda se ve también en el widget.' },
-    recordatorios: { titulo: 'Recordatorios', texto: 'Para una medicina, regar las plantas o lo que se repita: cada tantas horas o a las horas que digas.' },
+    recordatorios: { titulo: 'Recordatorios', texto: 'Para sacar al perro, regar las plantas o lo que se repita: cada tantas horas o a las horas que digas.' },
     lista: { titulo: 'Widget de alarmas', texto: 'Enciéndelas, apágalas o sáltate una sin abrir la app.' },
     salva: { titulo: 'Salvapantallas', texto: 'El reloj a pantalla completa mientras el móvil carga, con el brillo al mínimo si duermes al lado.' },
   },
-  ejemplos: { recordatorio: 'Vitamina D', cada: 'Cada 8 horas', hecho: 'Hecho', trabajo: 'De lunes a viernes', finde: 'Fines de semana', saltar: 'Saltar' },
+  ejemplos: { recordatorio: 'Sacar al perro', cada: 'Cada 8 horas', hecho: 'Hecho', trabajo: 'De lunes a viernes', finde: 'Fines de semana', saltar: 'Saltar' },
   privacidad: {
     titulo: 'No se conecta a Internet',
     texto: 'n00n no pide cuenta, no lleva anuncios ni analítica y no recoge tus datos. Esta web, tampoco.',

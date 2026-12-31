@@ -52,14 +52,18 @@ export default {
     texto: 'Primeiro ele só aparece, e dá tempo de parar. Se você não parar, vibra. E só no fim toca. Entre uma etapa e outra passam 10, 20 ou 30 segundos, você escolhe.',
     ve: 'Aparece', vibra: 'Vibra', suena: 'Toca',
   },
+  amanecer: {
+    titulo: 'Amanhece um minuto antes',
+    texto: 'No minuto anterior ao alarme, a tela vai do escuro ao claro aos poucos. Você ativa em cada alarme separadamente e, se estiver usando o celular, não aparece.',
+  },
   ademas: {
     titulo: 'E no mesmo app',
     temporizador: { titulo: 'Timer', texto: 'Um toque em 5 minutos e já está contando. O tempo que falta também aparece no widget.' },
-    recordatorios: { titulo: 'Lembretes', texto: 'Para um remédio, regar as plantas ou o que se repete: em intervalos regulares ou nos horários que você quiser.' },
+    recordatorios: { titulo: 'Lembretes', texto: 'Para passear com o cachorro, regar as plantas ou o que se repete: em intervalos regulares ou nos horários que você quiser.' },
     lista: { titulo: 'Widget de alarmes', texto: 'Ative, desative ou pule um alarme sem abrir o app.' },
     salva: { titulo: 'Protetor de tela', texto: 'O relógio em tela cheia enquanto o celular carrega, com o brilho no mínimo se você dorme ao lado.' },
   },
-  ejemplos: { recordatorio: 'Vitamina D', cada: 'A cada 8 horas', hecho: 'Feito', trabajo: 'De segunda a sexta', finde: 'Fins de semana', saltar: 'Pular' },
+  ejemplos: { recordatorio: 'Passear com o cachorro', cada: 'A cada 8 horas', hecho: 'Feito', trabajo: 'De segunda a sexta', finde: 'Fins de semana', saltar: 'Pular' },
   privacidad: {
     titulo: 'Não se conecta à internet',
     texto: 'O n00n não pede conta, não tem anúncios nem ferramentas de análise e não coleta seus dados. Este site também não.',

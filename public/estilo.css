@@ -22,7 +22,10 @@
   --suave: #4d5d57;
   --ojo: #0f1513;
   --ojo-dentro: #c3ee4a;
+  --letra: Roboto, system-ui, sans-serif;
 }
+/* La Roboto de aquí no lleva japonés: lo pone la letra del aparato. */
+:root:lang(ja) { --letra: Roboto, 'Hiragino Sans', 'Yu Gothic UI', 'Noto Sans JP', 'Noto Sans CJK JP', system-ui, sans-serif; }
 @media (prefers-color-scheme: dark) {
   :root {
     --fondo-pagina: #0f1513;
@@ -44,7 +47,7 @@ body {
   margin: 0;
   background: var(--fondo-pagina);
   color: var(--texto);
-  font: 400 1.125rem/1.55 Roboto, system-ui, sans-serif;
+  font: 400 1.125rem/1.55 var(--letra);
   overflow-wrap: break-word;
 }
 h1, h2, h3, p, ul, ol, fieldset { margin: 0; padding: 0; }
@@ -56,9 +59,13 @@ h1 { font-size: clamp(2.375rem, 1.3rem + 3.6vw, 3.75rem); }
 h1 span { display: block; }
 h2 { font-size: clamp(2rem, 1.3rem + 2.7vw, 3.25rem); }
 h3 { font-size: 1.375rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.25; }
+/* En japonés, las letras llenan su casilla: ni más juntas, ni las líneas tan pegadas, ni partidas por donde caiga. */
+:root:lang(ja) :is(h1, h2, h3) { letter-spacing: 0; line-height: 1.25; word-break: auto-phrase; }
+:root:lang(ja) h1 { font-size: clamp(2rem, 1.1rem + 3.6vw, 3.75rem); word-break: keep-all; }
 p { max-width: 36rem; text-wrap: pretty; }
 a { color: var(--fuerte); text-underline-offset: 0.2em; }
 button { font: inherit; color: inherit; }
+time { white-space: nowrap; }
 :focus-visible { outline: 3px solid var(--fuerte); outline-offset: 3px; }
 .ancho { width: min(100% - 2.5rem, 80rem); margin-inline: auto; }
 .menor { font-size: 1rem; color: var(--suave); }
@@ -107,7 +114,7 @@ button { font: inherit; color: inherit; }
 
 .widget { position: relative; background: var(--fondo, transparent); overflow: hidden; }
 .widget::after { content: ''; position: absolute; inset: 0; border: 3px solid var(--borde, transparent); border-radius: inherit; }
-.widget svg { display: block; width: 100%; height: 100%; font-family: Roboto; user-select: none; -webkit-user-select: none; }
+.widget svg { display: block; width: 100%; height: 100%; font-family: var(--letra); user-select: none; -webkit-user-select: none; }
 .widget .datos { font-weight: 500; }
 
 /* ─── La portada: la pantalla de inicio, con el lema en unas casillas ───── */
@@ -201,7 +208,7 @@ button { font: inherit; color: inherit; }
 .alarmas { padding-top: clamp(4rem, 9vw, 7.5rem); }
 .entradilla { margin-top: 1rem; font-size: 1.25rem; }
 .fases { display: grid; gap: 3rem 1.5rem; margin-top: 2.5rem; }
-.cuando { color: var(--fuerte); font: 500 clamp(3rem, 2rem + 3vw, 4.5rem)/1 Roboto, sans-serif; font-stretch: 75%; letter-spacing: -0.01em; }
+.cuando { color: var(--fuerte); font: 500 clamp(3rem, 2rem + 3vw, 4.5rem)/1 var(--letra); font-stretch: 75%; letter-spacing: -0.01em; }
 .escena {
   position: relative; display: grid; place-items: center; height: 17rem; margin: 1rem 0 1.25rem; padding: 1.25rem;
   border-radius: 1.75rem; background: var(--panel); overflow: hidden;
@@ -236,16 +243,21 @@ button { font: inherit; color: inherit; }
 
 @media (min-width: 56rem) { .fases { grid-template-columns: repeat(3, 1fr); } }
 
-.escalones { display: grid; gap: 2rem; margin-top: clamp(3.5rem, 7vw, 5.5rem); }
-.escalones h3 { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem); font-weight: 800; letter-spacing: -0.02em; }
-.escalones p { margin-top: 0.75rem; }
+.escalones, .amanecer { display: grid; gap: 2rem; margin-top: clamp(3.5rem, 7vw, 5.5rem); }
+.escalones h3, .amanecer h3 { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem); font-weight: 800; letter-spacing: -0.02em; }
+.escalones p, .amanecer p { margin-top: 0.75rem; }
 .escalones ol { display: grid; grid-template-columns: repeat(3, 1fr); align-items: end; }
 .escalones li { display: flex; flex-direction: column; min-width: 0; padding: 0.9rem 1rem; background: var(--coral); color: var(--noche); line-height: 1.3; }
 .escalones li:nth-child(1) { height: 5rem; border-radius: 1.25rem 0 0 1.25rem; }
 .escalones li:nth-child(2) { height: 8.5rem; border-radius: 1.25rem 0 0 0; }
 .escalones li:nth-child(3) { height: 12rem; border-radius: 1.25rem 1.25rem 1.25rem 0; }
 .escalones b { font-weight: 700; hyphens: auto; }
-@media (min-width: 56rem) { .escalones { grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; } }
+/* La misma pantalla, cada quince segundos. */
+.cielos { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.6rem; color: var(--suave); font-size: 1rem; }
+.cielos i { aspect-ratio: 9 / 18; border-radius: 1rem; box-shadow: 0 0 0 1px var(--linea); }
+.cielos span { grid-column: 1 / span 2; }
+.cielos span + span { grid-column: 4 / span 2; text-align: right; }
+@media (min-width: 56rem) { .escalones, .amanecer { grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; } }
 
 /* ─── Lo demás que lleva ────────────────────────────────────────────────── */
 
